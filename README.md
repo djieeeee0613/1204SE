@@ -9,7 +9,7 @@ Jack（產品展示）與 Merry（客戶詢價）合併後的單一平台：共�
 | 前端 | 原生 HTML / CSS / JavaScript，SPA（History API 路由），無 Build Step | `frontend/` |
 | 後端 | Python FastAPI，Router → Service → Repository 分層 | `backend/app/` |
 | 資料庫 | PostgreSQL / Neon（未設定時自動用記憶體暫存模式） | `database/` |
-| 部署 | Vercel（`api/index.py` + `vercel.json`） | 專案根目錄 |
+| 部署 | Vercel（根目錄 `index.py` 匯出 FastAPI `app`，零設定） | 專案根目錄 |
 
 前端路由：`/` 產品展示、`/inquiry` 客戶詢價、`/admin` 後台管理（僅 jack / merry）。
 
@@ -40,7 +40,7 @@ uvicorn app.main:app --reload --port 8000
 ## 部署到 Vercel
 
 1. 推到 GitHub（確認 `.env` 沒有被加入：`git status` 不應出現 `.env`）。
-2. Vercel → Add New Project → Import 這個 Repo，Framework 選 Other，其他保持預設。
+2. Vercel → Add New Project → Import 這個 Repo，Framework Preset 選 FastAPI，其他保持預設。
 3. Settings → Environment Variables 新增 `DATABASE_URL`（Neon 連線字串）→ Deploy。
 4. 開 `https://你的專案.vercel.app/api/health` 確認回傳 `postgresql`，再依驗收清單實測。
 
